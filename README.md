@@ -1,14 +1,13 @@
-
-
-
 # Automatically confirm noip.com free hosts
 
 [noip.com](https://www.noip.com/) free hosts expire every month.
-This script uses [Selenium](https://www.selenium.dev/) and [GAS](https://script.google.com/home) to automatically renew hosts
+This script uses [DrissionPage](https://github.com/g1879/DrissionPage) and [GAS](https://script.google.com/home) to automatically renew hosts
 
- - [Selenium](https://www.selenium.dev/) is used to automatically navigate No-IP.com to renew the hosts.
- - [GAS](https://script.google.com/home) is used to grab the OPTs from your gmail inbox. 
-.
+ - [DrissionPage](https://github.com/g1879/DrissionPage) is used to automatically navigate No-IP.com to renew the hosts.
+ - [GAS](https://script.google.com/home) is used to grab the OTPs from your gmail inbox.
+ - Includes automatic reCAPTCHA solving using audio challenge.
+
+This is Project is inspired by [noip-renew](https://github.com/MineFartS/noip-renew) and [GoogleRecaptchaBypass](https://github.com/sarperavci/GoogleRecaptchaBypass)
 
 Part 1 - Google Apps Script API:
 -
@@ -32,10 +31,19 @@ Part 1 - Google Apps Script API:
 	  
 Part 2 - Configuration
 -
- - On line 1 of 'Config.txt', paste the Web App URL
- - On line 2 of 'Config.txt', type the email for your No-IP Account
- - On line 3 of 'Config.txt', type the password for your No-IP Account
+ - Install dependencies: `pip install -r requirements.txt`
+ - Copy `.env.example` to `.env`: `cp .env.example .env`
+ - Edit `.env` file with your credentials:
+   - `WEBHOOK_URL`: Paste the Web App URL from Part 1
+   - `EMAIL`: Your No-IP Account email
+   - `PASSWORD`: Your No-IP Account password
 
 Part 3 - Execution
 -
-- To run the script, `cd` into the directory with the script files and run  `python run.py`
+- To run the script, `cd` into the directory with the script files and run `python main.py`
+- The script will automatically:
+  - Login to No-IP.com
+  - Handle 2FA if enabled
+  - Navigate to domain renewal page
+  - Solve reCAPTCHA if present
+  - Confirm domain renewal
